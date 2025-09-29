@@ -1,7 +1,15 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.21)
 list(APPEND CMAKE_MESSAGE_CONTEXT Jumble)
-set(CMAKE_BUILD_TYPE Release CACHE STRING "Choose the type of build")
+
 project(Jumble LANGUAGES Fortran)
+
+if(PROJECT_IS_TOP_LEVEL)
+  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release Profile)
+
+  if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Choose the type of build" FORCE)
+  endif()
+endif()
 
 if(CMAKE_Fortran_COMPILER_ID MATCHES Intel|IntelLLVM)
   if (CMAKE_Fortran_FLAGS)
@@ -34,7 +42,6 @@ if(CMAKE_Fortran_COMPILER_ID MATCHES Intel|IntelLLVM)
   endif()
 endif()
 
-set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release Profile)
 add_library(jumble opt_merge.f90 uniq.f90 jumble.f90 point.f90
   iso_varying_string.f90 greg2jd.f90 squeeze.f90 count_substrings.f90)
 set_target_properties(jumble PROPERTIES Fortran_MODULE_DIRECTORY
