@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.21)
 list(APPEND CMAKE_MESSAGE_CONTEXT Jumble)
+get_property(isMultiConfig GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+
+if(isMultiConfig)
+  message(FATAL_ERROR "Multi-configuration generator not supported")
+endif()
 
 project(Jumble LANGUAGES Fortran)
 
