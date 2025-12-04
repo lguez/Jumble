@@ -79,7 +79,7 @@ target_link_libraries(test_count_substrings PRIVATE jumble)
 add_dependencies(tests_jumble test_greg2jd test_squeeze
   test_count_substrings)
 
-# Start installation part
+# {{{ Installation
 
 if(CMAKE_Fortran_COMPILER_ID MATCHES "NAG|Intel|PGI")
   set(install_include_dir include/${PROJECT_NAME})
@@ -96,7 +96,7 @@ install(EXPORT ${PROJECT_NAME}Targets DESTINATION
   lib/cmake/${PROJECT_NAME} NAMESPACE ${PROJECT_NAME}:: FILE
   ${PROJECT_NAME}Config.cmake)
 
-# End installation part
+# }}}
 
 export(EXPORT ${PROJECT_NAME}Targets NAMESPACE ${PROJECT_NAME}:: FILE
   ${PROJECT_NAME}Config.cmake)
