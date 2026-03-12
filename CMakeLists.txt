@@ -6,7 +6,7 @@ if(isMultiConfig)
   message(FATAL_ERROR "Multi-configuration generator not supported")
 endif()
 
-project(Jumble LANGUAGES Fortran)
+project(Jumble VERSION 0.2 LANGUAGES Fortran)
 
 if(PROJECT_IS_TOP_LEVEL)
   set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release Profile)
