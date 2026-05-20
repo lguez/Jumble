@@ -8,6 +8,11 @@ nav:
    - NR_util.md
    - installation.md
    - usage.md
-theme: readthedocs
+theme:
+  name: material
+  features:
+    - navigation.footer
+    - content.code.copy
+
 markdown_extensions:
    - footnotes
