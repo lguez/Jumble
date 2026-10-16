@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -409,6 +409,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Building the consumer program with CMake">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-jumble-installed-from-conda-forge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Jumble installed from conda-forge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-jumble-compiled-from-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Jumble compiled from source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -419,6 +447,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Building the consumer program without CMake">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-jumble-installed-from-conda-forge_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Jumble installed from conda-forge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-jumble-compiled-from-source_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Jumble compiled from source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -476,6 +532,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Building the consumer program with CMake">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-jumble-installed-from-conda-forge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Jumble installed from conda-forge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-jumble-compiled-from-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Jumble compiled from source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -486,6 +570,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Building the consumer program without CMake">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-jumble-installed-from-conda-forge_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Jumble installed from conda-forge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-jumble-compiled-from-source_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Jumble compiled from source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -521,12 +633,38 @@ following lines to the file <code>CMakeLists.txt</code> for your program:</p>
 <pre><code>find_package(Jumble)
 target_link_libraries(my_program PRIVATE Jumble::jumble)
 </code></pre>
+<p>(replacing <code>my_program</code> by the actual name of the CMake target for
+your program).</p>
+<h3 id="with-jumble-installed-from-conda-forge">With Jumble installed from conda-forge</h3>
+<p>You have to compile your consumer program with gfortran version
+<span class="arithmatex">\(\ge\)</span> 8. Activate your conda environment before running CMake for your
+consumer program, and CMake should then automatically find the
+location of Jumble.</p>
+<h3 id="with-jumble-compiled-from-source">With Jumble compiled from source</h3>
+<p>If you installed Jumble in <code>~/.local</code> then CMake for your consumer
+program should also automatically find the location of Jumble.</p>
+<p>If you installed Jumble in a directory other than <code>~/.local</code> then,
+when you run CMake for your consumer program, you may need to add the
+option <code>-DCMAKE_PREFIX_PATH=$jumble_install_dir</code>, where
+<code>$jumble_install_dir</code> is the name of the directory where you installed
+Jumble.</p>
 <h2 id="building-the-consumer-program-without-cmake">Building the consumer program without CMake</h2>
-<p>If you do not build the consumer program with CMake, take into account
-that your program will require <code>jumble.mod</code> (and possibly other <code>.mod</code>
-files produced by compilation of Jumble) at compile time and
-<code>libjumble.a</code> at link time. For most compilers, the options you will
-need to add are:</p>
+<h3 id="with-jumble-installed-from-conda-forge_1">With Jumble installed from conda-forge</h3>
+<p>You have to compile your consumer program with gfortran version
+<span class="arithmatex">\(\ge\)</span> 8. Activate the conda environment containing Jumble. Take into
+account that your program will require <code>jumble.mod</code> at compile time
+and <code>libjumble.a</code> at link time. The options you will need to add are:</p>
+<pre><code>-I$CONDA_PREFIX/include
+</code></pre>
+<p>at compile time and:</p>
+<pre><code>-L$CONDA_PREFIX/lib -ljumble -Wl,-rpath=$ CONDA_PREFIX/lib
+</code></pre>
+<p>at link time.</p>
+<h3 id="with-jumble-compiled-from-source_1">With Jumble compiled from source</h3>
+<p>Take into account that your program will require <code>jumble.mod</code> (and
+possibly other <code>.mod</code> files produced by compilation of Jumble) at
+compile time and <code>libjumble.a</code> at link time. For most compilers, the
+options you will need to add are:</p>
 <pre><code>-I$jumble_install_dir/include
 </code></pre>
 <p>at compile time and:</p>
@@ -611,7 +749,11 @@ where you installed Jumble (the one you specified after
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>
