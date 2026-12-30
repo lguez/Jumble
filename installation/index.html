@@ -365,10 +365,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#with-mamba-or-conda" class="md-nav__link">
+  <a href="#with-conda-mamba-or-pixi" class="md-nav__link">
     <span class="md-ellipsis">
       
-        With mamba or conda
+        With conda, mamba or pixi
       
     </span>
   </a>
@@ -487,10 +487,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#with-mamba-or-conda" class="md-nav__link">
+  <a href="#with-conda-mamba-or-pixi" class="md-nav__link">
     <span class="md-ellipsis">
       
-        With mamba or conda
+        With conda, mamba or pixi
       
     </span>
   </a>
@@ -568,7 +568,7 @@
 
 
 <h1 id="installation">Installation</h1>
-<h2 id="with-mamba-or-conda">With mamba or conda</h2>
+<h2 id="with-conda-mamba-or-pixi">With conda, mamba or pixi</h2>
 <p>Note that Jumble was built in conda-forge with gfortran version 14, so
 you cannot use another compiler than gfortran for your consumer
 program, and it must be version <span class="arithmatex">\(\ge\)</span> 8 of gfortran. Note also that
@@ -596,28 +596,28 @@ feedstock</a>.</p>
 </li>
 <li>
 <p>Unzip it:</p>
-<pre><code>unzip Jumble-master.zip
-</code></pre>
+<div class="highlight"><pre><span></span><code>unzip Jumble-master.zip
+</code></pre></div>
 </li>
 <li>
 <p>Decide in which directory you want to install Jumble after
     compilation and type the command below with your choice of
     directory after <code>-DCMAKE_INSTALL_PREFIX=</code> (enter an absolute
     path). For example:</p>
-<pre><code>cmake -B build -S Jumble-master -DCMAKE_INSTALL_PREFIX=~/.local
-</code></pre>
+<div class="highlight"><pre><span></span><code>cmake -B build -S Jumble-master -DCMAKE_INSTALL_PREFIX=~/.local
+</code></pre></div>
 <p>The command above is the configuration command. It will create a
 directory named build.</p>
 </li>
 <li>
 <p>Compile:</p>
-<pre><code>cmake --build build
-</code></pre>
+<div class="highlight"><pre><span></span><code>cmake --build build
+</code></pre></div>
 </li>
 <li>
 <p>Install:</p>
-<pre><code>cmake --install build
-</code></pre>
+<div class="highlight"><pre><span></span><code>cmake --install build
+</code></pre></div>
 </li>
 </ol>
 <p>You do not need to keep the downloaded directory Jumble-master nor the
@@ -629,10 +629,10 @@ build directory after installation.</p>
 <p>You can choose any name and any location for the build directory at
   the configuration step. You have to refer to the build directory at
   the compilation and installation steps:</p>
-<pre><code>cmake -B /wherever/any/name -S Jumble-master -DCMAKE_INSTALL_PREFIX=~/.local
+<div class="highlight"><pre><span></span><code>cmake -B /wherever/any/name -S Jumble-master -DCMAKE_INSTALL_PREFIX=~/.local
 cmake --build /wherever/any/name
 cmake --install /wherever/any/name
-</code></pre>
+</code></pre></div>
 </li>
 <li>
 <p>Optionally, in the configuration command, you can change the
@@ -641,8 +641,8 @@ cmake --install /wherever/any/name
   numbers in Jumble is set to be the default kind of the real type of
   the Fortran compiler you will use. You can change the value for the
   procedures listed above to any real kind you want. For example:</p>
-<pre><code>cmake -B build -S Jumble-master -DJumble_CPP_WP='kind(0d0)'
-</code></pre>
+<div class="highlight"><pre><span></span><code>cmake -B build -S Jumble-master -DJumble_CPP_WP=&#39;kind(0d0)&#39;
+</code></pre></div>
 <p>or you could choose <code>selected_real_kind(10)</code> for example, etc.</p>
 </li>
 </ul>

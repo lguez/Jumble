@@ -625,14 +625,14 @@
 <h2 id="in-the-source-code-of-the-consumer-program">In the source code of the consumer program</h2>
 <p>The name of the module that you must use in your Fortran program is
 <code>jumble</code>. For example:</p>
-<pre><code>use jumble, only: new_unit
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">use </span><span class="n">jumble</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">new_unit</span>
+</code></pre></div>
 <h2 id="building-the-consumer-program-with-cmake">Building the consumer program with CMake</h2>
 <p>If your program using Jumble is built with CMake, then add the
 following lines to the file <code>CMakeLists.txt</code> for your program:</p>
-<pre><code>find_package(Jumble)
-target_link_libraries(my_program PRIVATE Jumble::jumble)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="nb">find_package</span><span class="p">(</span><span class="s">Jumble</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_program</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">Jumble::jumble</span><span class="p">)</span>
+</code></pre></div>
 <p>(replacing <code>my_program</code> by the actual name of the CMake target for
 your program).</p>
 <h3 id="with-jumble-installed-from-conda-forge">With Jumble installed from conda-forge</h3>
@@ -651,27 +651,29 @@ Jumble.</p>
 <h2 id="building-the-consumer-program-without-cmake">Building the consumer program without CMake</h2>
 <h3 id="with-jumble-installed-from-conda-forge_1">With Jumble installed from conda-forge</h3>
 <p>You have to compile your consumer program with gfortran version
-<span class="arithmatex">\(\ge\)</span> 8. Activate the conda environment containing Jumble. Take into
-account that your program will require <code>jumble.mod</code> at compile time
-and <code>libjumble.a</code> at link time. The options you will need to add are:</p>
-<pre><code>-I$CONDA_PREFIX/include
-</code></pre>
+<span class="arithmatex">\(\ge\)</span> 8. Activate the conda environment/pixi workspace containing
+Jumble. Take into account that your program will require <code>jumble.mod</code>
+at compile time and <code>libjumble.a</code> at link time. The options you will
+need to add are:</p>
+<div class="highlight"><pre><span></span><code>-I$CONDA_PREFIX/include
+</code></pre></div>
 <p>at compile time and:</p>
-<pre><code>-L$CONDA_PREFIX/lib -ljumble -Wl,-rpath=$ CONDA_PREFIX/lib
-</code></pre>
-<p>at link time.</p>
+<div class="highlight"><pre><span></span><code>-L$CONDA_PREFIX/lib -ljumble -Wl,-rpath=$CONDA_PREFIX/lib
+</code></pre></div>
+<p>at link time. (The <code>-Wl</code> option is not needed if you have used the
+compiler from conda-forge.)</p>
 <h3 id="with-jumble-compiled-from-source_1">With Jumble compiled from source</h3>
 <p>Take into account that your program will require <code>jumble.mod</code> (and
 possibly other <code>.mod</code> files produced by compilation of Jumble) at
 compile time and <code>libjumble.a</code> at link time. For most compilers, the
 options you will need to add are:</p>
-<pre><code>-I$jumble_install_dir/include
-</code></pre>
+<div class="highlight"><pre><span></span><code>-I$jumble_install_dir/include
+</code></pre></div>
 <p>at compile time and:</p>
-<pre><code>-L$jumble_install_dir/lib -ljumble
-</code></pre>
-<p>at link time, where <code>$jumble_install_dir</code> is the name of the directory
-where you installed Jumble (the one you specified after
+<div class="highlight"><pre><span></span><code>-L$jumble_install_dir/lib -ljumble
+</code></pre></div>
+<p>at link time, where <code>$jumble_install_dir</code> is the directory where you
+installed Jumble (the one you specified after
 <code>-DCMAKE_INSTALL_PREFIX=</code>).</p>
 
 
